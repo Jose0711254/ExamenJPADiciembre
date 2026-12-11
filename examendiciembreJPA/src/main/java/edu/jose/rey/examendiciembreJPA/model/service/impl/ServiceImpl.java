@@ -1,6 +1,7 @@
 package edu.jose.rey.examendiciembreJPA.model.service.impl;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import edu.jose.rey.examendiciembreJPA.model.dtos.PrestamoRequestDTO;
+import edu.jose.rey.examendiciembreJPA.model.dtos.PrestamoResponseDTO;
 import edu.jose.rey.examendiciembreJPA.model.entity.Libro;
 import edu.jose.rey.examendiciembreJPA.model.entity.Prestamo;
 import edu.jose.rey.examendiciembreJPA.model.entity.Usuario;
@@ -55,4 +57,51 @@ public class ServiceImpl implements IServiceRepository {
                 prestamoRequestDTO.fecha(), prestamoRequestDTO.dias());
     }
 
+    @Transactional(readOnly = true)
+    public List<PrestamoResponseDTO> listarTodos() {
+
+        List<Prestamo> prestamos = prestamoRepository.findAll();
+        List<PrestamoResponseDTO> listaDTO = new ArrayList<>();
+
+        for (Prestamo p : prestamos) {
+            listaDTO.add(new PrestamoResponseDTO(p.getId(), p.getUsuario().getNombre(), p.getLibro().getTitulo(),
+                    p.getFecha(), p.getDias()));
+        }
+
+        return listaDTO;
+    }
+
+    @Override
+    public PrestamoResponseDTO buscarPorId(Long id) {
+        Prestamo p = prestamoRepository.findById(id).orElse(null);
+
+        if (p == null) {
+            return null;
+        }
+
+        return new PrestamoResponseDTO(
+                p.getId(),
+                p.getUsuario().getNombre(),
+                p.getLibro().getTitulo(),
+                p.getFecha(),
+                p.getDias());
+    }
+
+    @Override
+    public List<PrestamoResponseDTO> buscarPorUsuario(Long id) {
+        List<Prestamo> prestamos = prestamoRepository.findByUsuarioId(id);
+        List<PrestamoResponseDTO> listaDTO = new ArrayList<>();
+
+        for (Prestamo p : prestamos) {
+            PrestamoResponseDTO dto = new PrestamoResponseDTO(
+                    p.getId(),
+                    p.getUsuario().getNombre(),
+                    p.getLibro().getTitulo(),
+                    p.getFecha(),
+                    p.getDias());
+            listaDTO.add(dto);
+        }
+
+        return listaDTO;
+    }
 }
