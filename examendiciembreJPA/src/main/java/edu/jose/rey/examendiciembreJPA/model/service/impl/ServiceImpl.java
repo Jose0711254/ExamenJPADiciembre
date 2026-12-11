@@ -2,7 +2,6 @@ package edu.jose.rey.examendiciembreJPA.model.service.impl;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -10,9 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import edu.jose.rey.examendiciembreJPA.model.dtos.PrestamoRequestDTO;
 import edu.jose.rey.examendiciembreJPA.model.dtos.PrestamoResponseDTO;
-import edu.jose.rey.examendiciembreJPA.model.entity.Libro;
 import edu.jose.rey.examendiciembreJPA.model.entity.Prestamo;
-import edu.jose.rey.examendiciembreJPA.model.entity.Usuario;
 import edu.jose.rey.examendiciembreJPA.model.repository.ILibroRepository;
 import edu.jose.rey.examendiciembreJPA.model.repository.IPrestamoRepository;
 import edu.jose.rey.examendiciembreJPA.model.repository.IUsuarioRepository;
@@ -72,6 +69,7 @@ public class ServiceImpl implements IServiceRepository {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public PrestamoResponseDTO buscarPorId(Long id) {
         Prestamo p = prestamoRepository.findById(id).orElse(null);
 
@@ -88,6 +86,7 @@ public class ServiceImpl implements IServiceRepository {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<PrestamoResponseDTO> buscarPorUsuario(Long id) {
         List<Prestamo> prestamos = prestamoRepository.findByUsuarioId(id);
         List<PrestamoResponseDTO> listaDTO = new ArrayList<>();
@@ -104,4 +103,20 @@ public class ServiceImpl implements IServiceRepository {
 
         return listaDTO;
     }
+
+    @Override
+    public PrestamoResponseDTO actualizar(Long id, PrestamoRequestDTO dto) {
+        return null;
+    }
+
+    @Override
+    public boolean eliminar(Long id) {
+        if (prestamoRepository.existsById(id)) {
+            prestamoRepository.deleteById(id);
+        } else {
+            throw new IllegalArgumentException("404");
+        }
+        return false;
+    }
+
 }

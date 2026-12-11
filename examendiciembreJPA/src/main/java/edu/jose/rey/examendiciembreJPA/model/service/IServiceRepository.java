@@ -17,4 +17,6 @@ public interface IServiceRepository {
 
     public PrestamoResponseDTO actualizar(Long id, PrestamoRequestDTO dto);
 
+    public boolean eliminar(Long id);
+
 }
