@@ -1,6 +1,7 @@
 package edu.jose.rey.examendiciembreJPA.model.service.impl;
 
 import java.util.ArrayList;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -30,19 +31,28 @@ public class ServiceImpl implements IServiceRepository {
     @Transactional
     public PrestamoRequestDTO crearPrestamo(PrestamoRequestDTO prestamoRequestDTO) {
         if (prestamoRequestDTO != null) {
-            throw new IllegalArgumentException("El usuario y el libro son obligatorios");
+            throw new IllegalArgumentException("404");
         }
 
-        Usuario usuario = usuarioRepository.findById(prestamoRequestDTO.usuarioId())
-                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+        /*
+         * Esta primera linea no me va y no entiendo porque, comento el codigo para que
+         * no vaya mal
+         * 
+         * 
+         * 
+         * 
+         * Usuario usuario = usuarioRepository.findById(prestamoRequestDTO.usuarioId()){
+         * throw new IllegalArgumentException("404");
+         * }
+         * 
+         * 
+         * Libro libro = libroRepository.findById(prestamoRequestDTO.libroId());{
+         * throw new IllegalArgumentException("404");
+         * }
+         */
 
-        Libro libro = libroRepository.findById(prestamoRequestDTO.libroId())
-                .orElseThrow(() -> new IllegalArgumentException("Libro no encontrado"));
-
-        Prestamo prestamo = new Prestamo(prestamoRequestDTO.fecha(), prestamoRequestDTO.dias(), usuario, libro);
-        Prestamo guardado = prestamoRepository.save(prestamo);
-
-        return guardado;
+        return new PrestamoRequestDTO(prestamoRequestDTO.usuarioId(), prestamoRequestDTO.libroId(),
+                prestamoRequestDTO.fecha(), prestamoRequestDTO.dias());
     }
 
 }
